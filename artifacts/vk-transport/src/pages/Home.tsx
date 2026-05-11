@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import truckHeroImage from "../assets/hero-truck.png";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -225,13 +226,18 @@ export default function Home() {
 
       {/* --- HERO BANNER --- */}
       <section id="hero" className="relative min-h-[90vh] flex items-center pt-20">
-        {/* Background Texture/Pattern */}
-        <div className="absolute inset-0 z-0 opacity-10" 
-             style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0)', backgroundSize: '32px 32px' }}>
+        {/* Truck background image */}
+        <div className="absolute inset-0 z-0">
+          <img
+            src={truckHeroImage}
+            alt="VK Transport freight truck"
+            className="w-full h-full object-cover object-center"
+          />
+          {/* Dark gradient overlay — heavier on left for text legibility, lighter on right */}
+          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/40" />
+          {/* Bottom fade into the next section */}
+          <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent" />
         </div>
-        
-        {/* Decorative Diagonal */}
-        <div className="absolute right-0 top-0 w-1/3 h-full bg-primary/5 -skew-x-12 transform origin-top-right z-0 border-l border-primary/20"></div>
 
         <div className="container mx-auto px-4 md:px-6 relative z-10 grid md:grid-cols-2 gap-12 items-center">
           <div className="max-w-2xl">
