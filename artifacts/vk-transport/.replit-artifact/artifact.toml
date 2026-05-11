@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "VK Transport"
+version = "1.0.0"
+id = "artifacts/vk-transport"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22522
+
+[services.development]
+run = "pnpm --filter @workspace/vk-transport run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/vk-transport", "run", "build" ]
+publicDir = "artifacts/vk-transport/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22522"
+BASE_PATH = "/"
